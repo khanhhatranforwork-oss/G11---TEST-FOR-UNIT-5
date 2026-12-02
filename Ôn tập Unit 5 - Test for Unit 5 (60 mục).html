@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Unit 5: Global warming (60 mục)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12301f; --ink-soft:#3f5548; --paper:#eef3ec; --card:#ffffff;
+    --amber:#c8871a; --amber-deep:#a86e10;
+    --good:#1f7a4d; --good-bg:#e3f3e8; --bad:#b23b2e; --bad-bg:#fbe7e3;
+    --line:rgba(18,48,31,0.16);
+    --serif:'Fraunces', Georgia, serif; --sans:'Inter', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--sans);
+    min-height:100vh; display:flex; justify-content:center; padding:26px 16px 56px; line-height:1.5;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.35;
+    background-image:linear-gradient(var(--line) 1px, transparent 1px); background-size:100% 120px;
+  }
+  .wrap{position:relative; z-index:1; width:100%; max-width:660px;}
+  h1{font-family:var(--serif); font-size:22px; font-weight:600; margin:0 0 2px; letter-spacing:-0.01em;}
+  .sub{font-size:13px; color:var(--ink-soft); margin-bottom:16px;}
+  .tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px;}
+  .tab{font-family:var(--sans); font-weight:700; font-size:14.5px; padding:11px 6px; border:1.5px solid var(--ink);
+       border-radius:5px; background:var(--card); color:var(--ink); cursor:pointer;}
+  .tab.on{background:var(--ink); color:var(--paper);}
+  .scope{display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--ink-soft); margin-bottom:18px; cursor:pointer; user-select:none;}
+  .scope input{width:17px; height:17px; accent-color:var(--amber-deep); cursor:pointer;}
+  .scope b{color:var(--ink);}
+  .star{color:var(--amber); font-weight:700;}
+
+  /* danh sách */
+  .tools{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .tools input[type=search]{flex:1 1 180px; font-family:var(--sans); font-size:15px; padding:10px 12px; border:1.5px solid var(--ink); border-radius:5px; background:var(--card); color:var(--ink);}
+  .tools input[type=search]:focus{outline:2px solid var(--amber); outline-offset:1px;}
+  .chip{font-family:var(--sans); font-weight:600; font-size:13px; padding:9px 12px; border:1.5px solid var(--ink); border-radius:999px; background:var(--card); color:var(--ink); cursor:pointer;}
+  .chip.on{background:var(--amber); border-color:var(--amber); color:#2a1c02;}
+  .count{font-size:13px; color:var(--ink-soft); margin-bottom:10px;}
+  .item{background:var(--card); border:1.5px solid var(--ink); border-radius:6px; padding:14px 16px; margin-bottom:10px;}
+  .item .top{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;}
+  .item .no{font-size:12px; color:var(--ink-soft); min-width:22px;}
+  .item .term{font-family:var(--serif); font-weight:700; font-size:19px; line-height:1.3; overflow-wrap:anywhere;}
+  .item .ipa{color:var(--amber-deep); font-size:14px; font-weight:500;}
+  .item .vi{margin-top:4px; font-size:15.5px;}
+  .item .ex{margin-top:4px; font-size:14px; color:var(--ink-soft); font-style:italic;}
+  .empty{padding:30px 10px; text-align:center; color:var(--ink-soft);}
+
+  /* flashcard */
+  .track{height:6px; background:rgba(18,48,31,.12); border-radius:3px; overflow:hidden; margin-bottom:8px;}
+  .fill{height:100%; background:var(--amber); width:0%; transition:width .3s ease;}
+  .stats{display:flex; justify-content:space-between; font-size:13px; color:var(--ink-soft); margin-bottom:14px;}
+  .stats b{color:var(--ink);}
+  .scene{perspective:1200px; width:100%; height:330px; margin-bottom:16px; cursor:pointer;}
+  .flip{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .5s ease;}
+  .flip.flipped{transform:rotateY(180deg);}
+  .face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:var(--card);
+        border:2px solid var(--ink); border-radius:6px; padding:24px; display:flex; flex-direction:column; overflow:auto;}
+  .back{transform:rotateY(180deg); justify-content:center;}
+  .front{align-items:center; justify-content:center; text-align:center;}
+  .front .tag{border:1px solid var(--ink); border-radius:999px; padding:3px 12px; font-size:12px; font-weight:600; margin-bottom:16px;}
+  .front .t{font-family:var(--serif); font-weight:700; font-size:32px; line-height:1.25; margin:0 0 8px; overflow-wrap:anywhere;}
+  .front .t.md{font-size:25px;} .front .t.lg{font-size:20px;}
+  .front .p{color:var(--amber-deep); font-size:16px; font-weight:500;}
+  .hint{position:absolute; bottom:10px; left:0; right:0; text-align:center; font-size:12px; color:var(--ink-soft);}
+  .back .small{font-size:13px; color:var(--ink-soft); margin-bottom:12px; overflow-wrap:anywhere;}
+  .back .lab{font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--amber-deep); margin-bottom:2px;}
+  .back .row{margin-bottom:14px;}
+  .back .vi2{font-family:var(--serif); font-size:22px; font-weight:600; line-height:1.35;}
+  .back .ex2{font-style:italic; color:var(--ink-soft); font-size:16px;}
+  .btn{font-family:var(--sans); font-weight:700; font-size:15px; padding:13px; border-radius:5px; cursor:pointer; border:1.5px solid var(--ink); background:var(--card); color:var(--ink);}
+  .btn:hover:not(:disabled){background:#f1ede1;}
+  .btn:disabled{opacity:.4; cursor:default;}
+  .nav{display:grid; grid-template-columns:1fr 1.3fr 1fr; gap:10px; margin-bottom:10px;}
+  .btn.dark{background:var(--ink); color:var(--paper);} .btn.dark:hover{background:#0b2014;}
+  .mark{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;}
+  .btn.no{border-color:var(--bad); color:var(--bad);} .btn.no:hover:not(:disabled){background:var(--bad-bg);}
+  .btn.yes{border-color:var(--good); color:var(--good);} .btn.yes:hover:not(:disabled){background:var(--good-bg);}
+  .row3{display:flex; gap:8px; flex-wrap:wrap;}
+  .row3 .btn{flex:1; font-size:13.5px; padding:10px 8px; font-weight:600; min-width:120px;}
+  .kbd{margin-top:12px; font-size:12px; color:var(--ink-soft); text-align:center;}
+
+  /* trắc nghiệm */
+  .qcard{background:var(--card); border:2px solid var(--ink); border-radius:6px; padding:28px 24px;}
+  .qmeta{font-size:13px; color:var(--ink-soft); margin-bottom:14px; display:flex; justify-content:space-between;}
+  .qlab{font-size:13px; color:var(--ink-soft); margin-bottom:6px;}
+  .qterm{font-family:var(--serif); font-size:27px; font-weight:700; line-height:1.25; margin:0 0 6px; overflow-wrap:anywhere;}
+  .qterm.lg{font-size:21px;}
+  .qipa{font-size:15px; color:var(--amber-deep); margin:0 0 22px; font-weight:500; min-height:6px;}
+  .choices{display:flex; flex-direction:column; gap:10px;}
+  .choice{text-align:left; background:var(--card); border:1.5px solid var(--ink); border-radius:5px; padding:13px 16px;
+          font-family:var(--sans); font-size:15px; color:var(--ink); cursor:pointer; transition:background .15s ease;}
+  .choice:hover:not(:disabled){background:#f1ede1;} .choice:disabled{cursor:default;}
+  .choice.correct{background:var(--good-bg); border-color:var(--good); color:var(--good); font-weight:600;}
+  .choice.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad); font-weight:600;}
+  .fb{margin-top:18px; padding-top:16px; border-top:1px dashed var(--line);}
+  .fb .v{font-weight:700; font-size:15px; margin-bottom:6px;} .fb .v.good{color:var(--good);} .fb .v.bad{color:var(--bad);}
+  .fb .m{font-size:15px;} .fb .e{font-size:14px; color:var(--ink-soft); font-style:italic; margin-top:5px;}
+  .nextbtn{margin-top:18px; width:100%; font-family:var(--sans); font-weight:700; font-size:15px; padding:13px; background:var(--amber); color:#2a1c02; border:none; border-radius:5px; cursor:pointer;}
+  .nextbtn:hover{background:var(--amber-deep); color:#fff;}
+  .res h2{font-family:var(--serif); font-size:28px; margin:0 0 4px;}
+  .res .big{font-family:var(--serif); font-size:52px; font-weight:700; color:var(--amber-deep); margin:10px 0 4px;}
+  .res .subs{color:var(--ink-soft); font-size:14px; margin-bottom:22px;}
+  .wl{list-style:none; padding:0; margin:0 0 22px; display:flex; flex-direction:column; gap:10px;}
+  .wl li{border-left:3px solid var(--bad); padding:8px 14px; background:var(--bad-bg); border-radius:0 4px 4px 0; font-size:14px;}
+  .wl li b{font-family:var(--serif); font-size:15px;}
+  .good-msg{color:var(--good); margin-bottom:22px; font-size:14px;}
+  .restart{width:100%; font-family:var(--sans); font-weight:700; font-size:15px; padding:14px; background:var(--ink); color:var(--paper); border:none; border-radius:5px; cursor:pointer;}
+
+  @media (max-width:480px){
+    .scene{height:350px;}
+    .front .t{font-size:27px;} .front .t.md{font-size:22px;} .front .t.lg{font-size:18px;}
+    .back .vi2{font-size:20px;} .face{padding:18px;}
+    .qcard{padding:22px 16px;} .qterm{font-size:23px;} .qterm.lg{font-size:19px;}
+    h1{font-size:20px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ôn tập Unit 5: Global warming</h1>
+  <div class="sub">60 từ / cụm từ / cấu trúc từ bài Test for Unit 5 · <span class="star">★</span> = cụm có highlight</div>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="list">Danh sách</button>
+    <button class="tab" data-tab="cards">Flashcard</button>
+    <button class="tab" data-tab="quiz">Trắc nghiệm</button>
+  </div>
+  <label class="scope"><input type="checkbox" id="onlyStar"> <span>Chỉ ôn các mục có <span class="star">★</span> (<b id="starN">0</b> mục)</span></label>
+
+  <div id="view"></div>
+</div>
+
+<script>
+const DATA = [{"t": "turn the tide", "ipa": "tɜːrn ðə taɪd", "vi": "thay đổi cục diện, xoay chuyển tình thế", "ex": "New laws helped turn the tide in the fight against plastic waste.", "g": "struct", "s": 1, "x": []}, {"t": "single-use", "ipa": "ˌsɪŋɡl ˈjuːs", "vi": "dùng một lần (≠ reusable: dùng lại được)", "ex": "Many cities are banning single-use plastic bags.", "g": "word", "s": 1, "x": []}, {"t": "appliances", "ipa": "əˈplaɪənsɪz", "vi": "thiết bị, đồ gia dụng", "ex": "Energy-efficient appliances save electricity.", "g": "word", "s": 1, "x": []}, {"t": "sustainable fashion", "ipa": "səˈsteɪnəbl ˈfæʃn", "vi": "thời trang bền vững (≠ fast fashion: thời trang nhanh)", "ex": "Buying second-hand clothes supports sustainable fashion.", "g": "word", "s": 1, "x": []}, {"t": "it is requested that + S + (should) V", "ipa": "—", "vi": "được đề nghị rằng... (động từ nguyên mẫu, dạng giả định)", "ex": "It is requested that waste burning be minimized.", "g": "struct", "s": 1, "x": []}, {"t": "major concern", "ipa": "ˈmeɪdʒər kənˈsɜːrn", "vi": "mối quan ngại lớn", "ex": "Rising sea levels are a major concern for coastal cities.", "g": "word", "s": 1, "x": []}, {"t": "general consensus on", "ipa": "ˈdʒenrəl kənˈsensəs ɑːn", "vi": "sự đồng thuận chung về (reach / have / build a consensus)", "ex": "There is a general consensus on the need to cut emissions.", "g": "word", "s": 1, "x": []}, {"t": "far-reaching", "ipa": "ˌfɑːr ˈriːtʃɪŋ", "vi": "có ảnh hưởng sâu rộng (≠ far-flung: xa xôi; far-sighted: có tầm nhìn xa; far-fetched: xa vời, viển vông)", "ex": "Global warming has far-reaching effects on the environment.", "g": "word", "s": 0, "x": []}, {"t": "mitigate", "ipa": "ˈmɪtɪɡeɪt", "vi": "giảm nhẹ", "ex": "Planting trees can help mitigate the effects of climate change.", "g": "word", "s": 0, "x": []}, {"t": "precipitation", "ipa": "prɪˌsɪpɪˈteɪʃn", "vi": "lượng mưa, sự giáng thủy", "ex": "Climate change alters patterns of precipitation.", "g": "word", "s": 1, "x": []}, {"t": "regulate", "ipa": "ˈreɡjuleɪt", "vi": "điều hòa, điều tiết", "ex": "Forests help regulate the Earth's climate.", "g": "word", "s": 1, "x": []}, {"t": "coastal erosion", "ipa": "ˈkoʊstl ɪˈroʊʒn", "vi": "xói mòn bờ biển", "ex": "Rising seas can lead to coastal erosion.", "g": "word", "s": 1, "x": []}, {"t": "albedo effect", "ipa": "ælˈbiːdoʊ ɪˈfekt", "vi": "hiệu ứng phản xạ ánh sáng (hệ số phản xạ)", "ex": "Ice has a strong albedo effect because it reflects sunlight.", "g": "word", "s": 1, "x": []}, {"t": "reflectivity", "ipa": "ˌriːflekˈtɪvəti", "vi": "độ phản xạ", "ex": "Snow has high reflectivity.", "g": "word", "s": 0, "x": []}, {"t": "refer to", "ipa": "rɪˈfɜːr tuː", "vi": "đề cập đến; chỉ về", "ex": "The term \"albedo\" refers to the reflectivity of a surface.", "g": "struct", "s": 0, "x": []}, {"t": "displacement", "ipa": "dɪsˈpleɪsmənt", "vi": "sự di dời", "ex": "Flooding causes the displacement of thousands of families.", "g": "word", "s": 0, "x": []}, {"t": "indigenous populations", "ipa": "ɪnˈdɪdʒənəs ˌpɑːpjuˈleɪʃnz", "vi": "cư dân bản địa", "ex": "Indigenous populations are affected by melting ice.", "g": "word", "s": 0, "x": []}, {"t": "fine particulate matter", "ipa": "faɪn pɑːrˈtɪkjələt ˈmætər", "vi": "bụi mịn (= fine dust)", "ex": "Fine particulate matter can enter the lungs.", "g": "word", "s": 1, "x": []}, {"t": "biomass", "ipa": "ˈbaɪoʊmæs", "vi": "sinh khối", "ex": "Biomass such as wood is burned for cooking.", "g": "word", "s": 0, "x": []}, {"t": "combustion", "ipa": "kəmˈbʌstʃən", "vi": "sự đốt cháy", "ex": "The combustion of fossil fuels releases carbon dioxide.", "g": "word", "s": 1, "x": []}, {"t": "respiratory", "ipa": "ˈrespərətɔːri", "vi": "thuộc hô hấp", "ex": "Air pollution can cause respiratory diseases.", "g": "word", "s": 1, "x": []}, {"t": "cardiovascular", "ipa": "ˌkɑːrdioʊˈvæskjələr", "vi": "thuộc tim mạch", "ex": "Smoke increases the risk of cardiovascular diseases.", "g": "word", "s": 1, "x": []}, {"t": "exert an impact/influence on", "ipa": "ɪɡˈzɜːrt ən ˈɪmpækt ɑːn", "vi": "gây ảnh hưởng đến", "ex": "Black carbon exerts a substantial impact on health.", "g": "struct", "s": 0, "x": []}, {"t": "exceed / excel / execute", "ipa": "ɪkˈsiːd / ɪkˈsel / ˈeksɪkjuːt", "vi": "vượt quá / nổi trội, xuất sắc / thực hiện (kế hoạch, nhiệm vụ)", "ex": "The noise exceeded the legal limit.", "g": "word", "s": 0, "x": []}, {"t": "take steps (to V)", "ipa": "teɪk steps", "vi": "thực hiện các bước, biện pháp", "ex": "Governments have taken steps to reduce emissions.", "g": "struct", "s": 0, "x": []}, {"t": "solid fuels", "ipa": "ˈsɑːlɪd ˈfjuːəlz", "vi": "nhiên liệu rắn", "ex": "Wood and coal are solid fuels.", "g": "word", "s": 0, "x": []}, {"t": "readily available and inexpensive", "ipa": "ˈredɪli əˈveɪləbl ənd ˌɪnɪkˈspensɪv", "vi": "sẵn có và rẻ", "ex": "Firewood is readily available and inexpensive.", "g": "word", "s": 0, "x": []}, {"t": "volatile organic compounds", "ipa": "ˈvɑːlətl ɔːrˈɡænɪk ˈkɑːmpaʊndz", "vi": "hợp chất hữu cơ dễ bay hơi", "ex": "Paint can release volatile organic compounds.", "g": "word", "s": 1, "x": []}, {"t": "ventilated", "ipa": "ˈventɪleɪtɪd", "vi": "được thông gió", "ex": "Poorly ventilated rooms can fill with smoke.", "g": "word", "s": 1, "x": []}, {"t": "accumulate", "ipa": "əˈkjuːmjəleɪt", "vi": "tích tụ (= gather, build up over time)", "ex": "Waste accumulates in landfills.", "g": "word", "s": 0, "x": []}, {"t": "premature death", "ipa": "ˈpriːmətʃʊr deθ", "vi": "cái chết sớm, tử vong sớm", "ex": "Air pollution leads to premature death.", "g": "word", "s": 0, "x": []}, {"t": "vulnerable to", "ipa": "ˈvʌlnərəbl tuː", "vi": "dễ bị tổn thương bởi", "ex": "Children are vulnerable to air pollution.", "g": "word", "s": 0, "x": []}, {"t": "environmental degradation", "ipa": "ɪnˌvaɪrənˈmentl ˌdeɡrəˈdeɪʃn", "vi": "sự suy thoái môi trường", "ex": "Deforestation leads to environmental degradation.", "g": "word", "s": 1, "x": []}, {"t": "drive deforestation", "ipa": "draɪv diːˌfɔːrɪˈsteɪʃn", "vi": "thúc đẩy, gây ra nạn phá rừng", "ex": "The demand for charcoal drives deforestation.", "g": "struct", "s": 0, "x": []}, {"t": "exacerbate", "ipa": "ɪɡˈzæsərbeɪt", "vi": "làm trầm trọng thêm (= worsen)", "ex": "Pollution exacerbates health problems.", "g": "word", "s": 1, "x": []}, {"t": "charcoal", "ipa": "ˈtʃɑːrkoʊl", "vi": "than củi", "ex": "Many families cook with charcoal.", "g": "word", "s": 1, "x": []}, {"t": "cleaner energy alternatives", "ipa": "ˈkliːnər ˈenərdʒi ɔːlˈtɜːrnətɪvz", "vi": "các nguồn năng lượng thay thế sạch hơn", "ex": "Solar power is one of the cleaner energy alternatives.", "g": "word", "s": 0, "x": []}, {"t": "anthropogenic", "ipa": "ˌænθrəpoʊˈdʒenɪk", "vi": "do con người gây ra", "ex": "Anthropogenic emissions are rising every year.", "g": "word", "s": 1, "x": ["man-made sources"]}, {"t": "natural fluctuations", "ipa": "ˈnætʃrəl ˌflʌktʃuˈeɪʃnz", "vi": "biến động tự nhiên", "ex": "Some experts say the change is just natural fluctuations.", "g": "word", "s": 1, "x": ["alteration / alter"]}, {"t": "alteration / alter", "ipa": "ˌɔːltəˈreɪʃn / ˈɔːltər", "vi": "sự thay đổi / thay đổi, biến đổi", "ex": "Human activity causes alteration of the atmosphere.", "g": "word", "s": 0, "x": ["natural fluctuations"]}, {"t": "vegetation", "ipa": "ˌvedʒəˈteɪʃn", "vi": "thảm thực vật", "ex": "Warmer weather may boost vegetation in cold areas.", "g": "word", "s": 1, "x": []}, {"t": "cut back (on)", "ipa": "kʌt bæk", "vi": "cắt giảm", "ex": "We should cut back on energy use.", "g": "struct", "s": 1, "x": []}, {"t": "much-reported", "ipa": "ˌmʌtʃ rɪˈpɔːrtɪd", "vi": "được báo cáo rộng rãi", "ex": "The much-reported rise in temperature worries many people.", "g": "word", "s": 1, "x": []}, {"t": "the lion's share (of)", "ipa": "ðə ˈlaɪənz ʃer", "vi": "phần lớn (≠ a small portion)", "ex": "Industry takes the lion's share of the energy.", "g": "word", "s": 0, "x": []}, {"t": "heed warnings", "ipa": "hiːd ˈwɔːrnɪŋz", "vi": "chú ý đến cảnh báo (= pay attention to)", "ex": "We should heed warnings about climate change.", "g": "struct", "s": 1, "x": []}, {"t": "exhort", "ipa": "ɪɡˈzɔːrt", "vi": "thúc giục (= nudge)", "ex": "The minister exhorted people to save water.", "g": "word", "s": 0, "x": []}, {"t": "meteorologist", "ipa": "ˌmiːtiəˈrɑːlədʒɪst", "vi": "nhà khí tượng học", "ex": "Meteorologists predict a stormy week.", "g": "word", "s": 1, "x": []}, {"t": "the jury's still out", "ipa": "ðə ˈdʒʊriz stɪl aʊt", "vi": "vẫn chưa có kết luận", "ex": "On this issue, the jury's still out.", "g": "struct", "s": 1, "x": []}, {"t": "make a mountain out of a molehill", "ipa": "meɪk ə ˈmaʊntn aʊt əv ə ˈmoʊlhɪl", "vi": "biến chuyện nhỏ thành chuyện lớn (= make too much fuss)", "ex": "Don't make a mountain out of a molehill; it's just a small mistake.", "g": "struct", "s": 1, "x": []}, {"t": "a school of thought", "ipa": "ə skuːl əv θɔːt", "vi": "một trường phái tư tưởng", "ex": "One school of thought says the warming is natural.", "g": "word", "s": 1, "x": []}, {"t": "downplay", "ipa": "ˈdaʊnpleɪ", "vi": "làm giảm tầm quan trọng, hạ thấp", "ex": "Some people downplay the risks of pollution.", "g": "word", "s": 1, "x": []}, {"t": "the international press", "ipa": "ði ˌɪntərˈnæʃnəl pres", "vi": "báo chí quốc tế", "ex": "The international press reported on the summit.", "g": "word", "s": 1, "x": []}, {"t": "universally", "ipa": "ˌjuːnɪˈvɜːrsəli", "vi": "một cách phổ biến, hoàn toàn", "ex": "Scientists do not universally agree on the cause.", "g": "word", "s": 1, "x": []}, {"t": "use up", "ipa": "juːz ʌp", "vi": "sử dụng hết", "ex": "The world is quickly using up its natural resources.", "g": "struct", "s": 0, "x": []}, {"t": "agree to V", "ipa": "əˈɡriː tuː", "vi": "đồng ý làm gì", "ex": "Several countries agreed to invest in renewable energy.", "g": "struct", "s": 0, "x": []}, {"t": "Destroyed by ..., S + V", "ipa": "—", "vi": "mệnh đề quá khứ phân từ (rút gọn mệnh đề, nghĩa bị động)", "ex": "Destroyed by deforestation, natural habitats can no longer absorb carbon dioxide.", "g": "struct", "s": 0, "x": []}, {"t": "the + so sánh hơn ..., the + so sánh hơn ...", "ipa": "—", "vi": "càng... càng... (so sánh kép)", "ex": "The longer we delay taking action, the more difficult it will be.", "g": "struct", "s": 0, "x": []}, {"t": "tag question: We should ..., shouldn't we?", "ipa": "—", "vi": "câu hỏi đuôi (vế khẳng định → đuôi phủ định)", "ex": "We should take action to reduce carbon emissions, shouldn't we?", "g": "struct", "s": 0, "x": []}, {"t": "sceptic / skeptic", "ipa": "ˈskeptɪk", "vi": "người hoài nghi", "ex": "Skeptics doubt that humans cause global warming.", "g": "word", "s": 0, "x": []}, {"t": "man-made sources", "ipa": "ˌmæn ˈmeɪd ˈsɔːrsɪz", "vi": "nguồn do con người tạo ra", "ex": "Only a small part of greenhouse gases comes from man-made sources.", "g": "word", "s": 0, "x": ["anthropogenic"]}];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const gLabel = g => g==="struct" ? "cụm / cấu trúc" : "từ / cụm danh từ";
+const ipaOf = d => d.ipa && d.ipa !== "—" ? "["+d.ipa+"]" : "";
+
+let tab = "list", onlyStar = false, query = "", gFilter = "all";
+const pool = () => DATA.map((_,i)=>i).filter(i => !onlyStar || DATA[i].s);
+
+/* ================= DANH SÁCH ================= */
+function renderList(){
+  const q = query.trim().toLowerCase();
+  const idx = pool().filter(i=>{
+    const d = DATA[i];
+    if(gFilter!=="all" && d.g!==gFilter) return false;
+    return !q || (d.t+" "+d.vi+" "+d.ex).toLowerCase().includes(q);
+  });
+  let h = `<div class="tools">
+      <input type="search" id="q" placeholder="Tìm từ hoặc nghĩa..." value="${esc(query)}">
+      <button class="chip ${gFilter==='all'?'on':''}" data-g="all">Tất cả</button>
+      <button class="chip ${gFilter==='word'?'on':''}" data-g="word">Từ vựng</button>
+      <button class="chip ${gFilter==='struct'?'on':''}" data-g="struct">Cụm / cấu trúc</button>
+    </div>
+    <div class="count">Đang hiện ${idx.length} mục</div>`;
+  if(!idx.length) h += `<div class="empty">Không có mục nào phù hợp.</div>`;
+  idx.forEach(i=>{
+    const d = DATA[i];
+    h += `<div class="item"><div class="top"><span class="no">${i+1}</span>
+      <span class="term">${esc(d.t)}</span>${d.s?'<span class="star">★</span>':''}<span class="ipa">${esc(ipaOf(d))}</span></div>
+      <div class="vi">${esc(d.vi)}</div><div class="ex">${esc(d.ex)}</div></div>`;
+  });
+  $("view").innerHTML = h;
+  const qi = $("q");
+  qi.oninput = () => { query = qi.value; const pos = qi.selectionStart; renderList(); const n=$("q"); n.focus(); n.setSelectionRange(pos,pos); };
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { gFilter = b.dataset.g; renderList(); });
+}
+
+/* ================= FLASHCARD ================= */
+let fc = null;
+function fcReset(){ fc = { deck: pool(), pos:0, flipped:false, finished:false, status:{}, label: onlyStar ? "Chỉ mục ★" : "Tất cả thẻ" }; }
+function termCls(t){ return t.length>34 ? "t lg" : (t.length>18 ? "t md" : "t"); }
+function renderCards(){
+  if(!fc) fcReset();
+  const known = Object.values(fc.status).filter(v=>v===true).length;
+  const unk = Object.values(fc.status).filter(v=>v===false).length;
+  const total = fc.deck.length;
+  const pct = total ? (fc.finished ? 100 : fc.pos/total*100) : 0;
+  let h = `<div class="track"><div class="fill" style="width:${pct}%"></div></div>
+    <div class="stats"><span>Đã thuộc: <b>${known}</b></span><span>${esc(fc.label)} · ${fc.finished? "xong" : (fc.pos+1)+" / "+total}</span><span>Chưa thuộc: <b>${unk}</b></span></div>`;
+  if(fc.finished){
+    const left = fc.deck.filter(i=>fc.status[i]!==true).length;
+    h += `<div class="qcard res"><h2>Hết lượt ôn!</h2><div class="big">${known} / ${total}</div>
+      <div class="subs">${left>0 ? "Còn "+left+" thẻ chưa thuộc, ôn lại nhé." : "Tất cả thẻ đều đã thuộc."}</div>
+      ${left>0 ? '<button class="nextbtn" id="fcRevU">Ôn lại '+left+' thẻ chưa thuộc</button>' : ''}
+      <button class="restart" id="fcAgain" style="margin-top:10px">Học lại từ đầu</button></div>`;
+    $("view").innerHTML = h;
+    if($("fcRevU")) $("fcRevU").onclick = fcOnlyUnknown;
+    $("fcAgain").onclick = () => { fcReset(); renderCards(); };
+    return;
+  }
+  if(!total){ $("view").innerHTML = h + `<div class="empty">Không có thẻ nào.</div>`; return; }
+  const d = DATA[fc.deck[fc.pos]];
+  h += `<div class="scene" id="scene"><div class="flip ${fc.flipped?'flipped':''}" id="flip">
+      <div class="face front"><span class="tag">${gLabel(d.g)}${d.s?' · ★':''}</span>
+        <div class="${termCls(d.t)}">${esc(d.t)}</div><div class="p">${esc(ipaOf(d))}</div>
+        <div class="hint">Bấm vào thẻ để xem nghĩa</div></div>
+      <div class="face back"><div class="small">${esc(d.t)} ${esc(ipaOf(d))}</div>
+        <div class="row"><div class="lab">Nghĩa</div><div class="vi2">${esc(d.vi)}</div></div>
+        <div class="row"><div class="lab">Ví dụ</div><div class="ex2">${esc(d.ex)}</div></div></div>
+    </div></div>
+    <div class="nav"><button class="btn" id="prev" ${fc.pos===0?'disabled':''}>← Trước</button>
+      <button class="btn dark" id="flipbtn">Lật thẻ</button>
+      <button class="btn" id="next" ${fc.pos===total-1?'disabled':''}>Sau →</button></div>
+    <div class="mark"><button class="btn no" id="no">Chưa thuộc</button><button class="btn yes" id="yes">Đã thuộc</button></div>
+    <div class="row3"><button class="btn" id="shuf">Xáo trộn</button><button class="btn" id="onlyU">Chỉ thẻ chưa thuộc</button><button class="btn" id="rst">Học lại từ đầu</button></div>
+    <div class="kbd">Phím tắt: Space / Enter = lật thẻ · ← → = chuyển thẻ</div>`;
+  $("view").innerHTML = h;
+  $("scene").onclick = fcFlip; $("flipbtn").onclick = fcFlip;
+  $("prev").onclick = () => fcGo(-1); $("next").onclick = () => fcGo(1);
+  $("yes").onclick = () => fcMark(true); $("no").onclick = () => fcMark(false);
+  $("shuf").onclick = () => { fc.deck = shuffle(fc.deck); fc.pos=0; fc.flipped=false; fc.finished=false; fc.label+=" (đã xáo)"; renderCards(); };
+  $("onlyU").onclick = fcOnlyUnknown;
+  $("rst").onclick = () => { fcReset(); renderCards(); };
+}
+function fcFlip(){ if(!fc || fc.finished) return; fc.flipped=!fc.flipped; const f=$("flip"); if(f) f.classList.toggle("flipped", fc.flipped); }
+function fcGo(d){ if(fc.finished) return; const n=fc.pos+d; if(n<0||n>=fc.deck.length) return; fc.pos=n; fc.flipped=false; renderCards(); }
+function fcMark(v){ if(fc.finished) return; fc.status[fc.deck[fc.pos]] = v;
+  if(fc.pos < fc.deck.length-1){ fc.pos++; fc.flipped=false; } else { fc.finished = true; } renderCards(); }
+function fcOnlyUnknown(){ const arr = pool().filter(i=>fc.status[i]!==true); if(!arr.length){ fc.finished=true; renderCards(); return; }
+  fc.deck = arr; fc.pos=0; fc.flipped=false; fc.finished=false; fc.label="Chỉ thẻ chưa thuộc"; renderCards(); }
+
+/* ================= TRẮC NGHIỆM ================= */
+let qz = null;
+function qzReset(){ qz = { order: shuffle(pool()), cur:0, score:0, wrong:[], answered:false, finished:false, opts:[] }; qzOpts(); }
+function buildChoices(it){
+  const bad = v => v.vi===it.vi || (it.x||[]).includes(v.t) || (v.x||[]).includes(it.t);
+  let p = DATA.filter(v => !bad(v) && v.g===it.g);
+  if(p.length<3) p = DATA.filter(v=>!bad(v));
+  return shuffle([it.vi, ...shuffle(p).slice(0,3).map(v=>v.vi)]);
+}
+function qzOpts(){ qz.opts = buildChoices(DATA[qz.order[qz.cur]]); }
+function renderQuiz(){
+  if(!qz) qzReset();
+  const total = qz.order.length;
+  if(!total){ $("view").innerHTML = `<div class="empty">Không có câu hỏi nào.</div>`; return; }
+  if(qz.finished){
+    const pct = Math.round(qz.score/total*100);
+    let h = `<div class="qcard res"><h2>Hoàn thành!</h2><div class="big">${qz.score}/${total}</div>
+      <div class="subs">Bạn trả lời đúng ${pct}% số câu hỏi.</div>`;
+    if(!qz.wrong.length) h += `<div class="good-msg">Xuất sắc! Không có câu nào sai.</div>`;
+    else { h += `<ul class="wl">` + qz.wrong.map(i=>`<li><b>${esc(DATA[i].t)}</b> — ${esc(DATA[i].vi)}</li>`).join("") + `</ul>`; }
+    h += `<button class="restart" id="again">Làm lại từ đầu</button></div>`;
+    $("view").innerHTML = h; $("again").onclick = () => { qzReset(); renderQuiz(); };
+    return;
+  }
+  const it = DATA[qz.order[qz.cur]];
+  let h = `<div class="track"><div class="fill" style="width:${qz.cur/total*100}%"></div></div>
+    <div class="qcard"><div class="qmeta"><span>Câu ${qz.cur+1} / ${total}</span><span>${gLabel(it.g)}${it.s?' · ★':''}</span></div>
+    <div class="qlab">Từ / cụm từ / cấu trúc này có nghĩa là gì?</div>
+    <div class="qterm ${it.t.length>34?'lg':''}">${esc(it.t)}</div><div class="qipa">${esc(ipaOf(it))}</div>
+    <div class="choices">` + qz.opts.map((o,k)=>`<button class="choice" data-k="${k}">${esc(o)}</button>`).join("") + `</div><div id="fb"></div></div>`;
+  $("view").innerHTML = h;
+  document.querySelectorAll(".choice").forEach(b => b.onclick = () => qzPick(+b.dataset.k));
+}
+function qzPick(k){
+  if(qz.answered) return; qz.answered = true;
+  const i = qz.order[qz.cur], it = DATA[i], ok = qz.opts[k]===it.vi;
+  document.querySelectorAll(".choice").forEach((b,n)=>{ b.disabled=true;
+    if(qz.opts[n]===it.vi) b.classList.add("correct"); else if(n===k) b.classList.add("wrong"); });
+  if(ok) qz.score++; else qz.wrong.push(i);
+  $("fb").innerHTML = `<div class="fb"><div class="v ${ok?'good':'bad'}">${ok?'Chính xác!':'Chưa đúng.'}</div>
+    <div class="m">Nghĩa đúng: <b>${esc(it.vi)}</b></div><div class="e">Ví dụ: ${esc(it.ex)}</div></div>
+    <button class="nextbtn" id="nx">${qz.cur===qz.order.length-1?'Xem kết quả':'Câu tiếp theo'}</button>`;
+  $("nx").onclick = () => { qz.answered=false; if(qz.cur===qz.order.length-1){ qz.finished=true; } else { qz.cur++; qzOpts(); } renderQuiz(); };
+}
+
+/* ================= ĐIỀU KHIỂN CHUNG ================= */
+function show(){ if(tab==="list") renderList(); else if(tab==="cards") renderCards(); else renderQuiz(); }
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  tab = b.dataset.tab; document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on", x===b)); show(); });
+$("onlyStar").onchange = e => { onlyStar = e.target.checked; fc=null; qz=null; show(); };
+$("starN").textContent = DATA.filter(d=>d.s).length;
+document.addEventListener("keydown", e => {
+  if(tab!=="cards" || !fc || fc.finished || e.target.tagName==="INPUT") return;
+  if(e.key==="ArrowRight") fcGo(1); else if(e.key==="ArrowLeft") fcGo(-1);
+  else if(e.key===" "||e.key==="Enter"){ e.preventDefault(); fcFlip(); }
+});
+show();
+</script>
+</body>
+</html>
